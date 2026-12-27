@@ -5,6 +5,7 @@ from dqm import run_dqm
 from loader import load_data
 import sys
 
+
 def run_pipeline(config_path):
     with open(config_path, "r", encoding="utf-8") as config_file:
         config = yaml.safe_load(config_file)
@@ -24,5 +25,5 @@ def run_pipeline(config_path):
 
 
 if __name__ == "__main__":
-    config_path = sys.argv[1] if len(sys.argv) > 1 else "customers_config.yaml"
+    config_path = sys.argv[1] if len(sys.argv) > 1 else "configs/customers_config.yaml"
     run_pipeline(config_path)

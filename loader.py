@@ -1,3 +1,4 @@
+import os
 import shutil
 from pathlib import Path
 
@@ -48,7 +49,13 @@ def load_data(df, config):
     elif out["mode"] == "table":
         url = out["jdbc_url"]
         table = out["table"]
-        props = {"user": out["user"], "password": out["password"]}
+        user = os.getenv("DB_USER", out.get("user"))
+        password = os.getenv("DB_PASSWORD", out.get("password"))
+
+        if not user or not password:
+            raise RuntimeError("Database credentials must be provided through DB_USER and DB_PASSWORD")
+
+        props = {"user": user, "password": password}
 
         df.write.jdbc(url=url, table=table, mode="overwrite", properties=props)
 

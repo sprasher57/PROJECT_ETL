@@ -1,6 +1,6 @@
 input:
   format: csv
-  path: "C:/Users/spras/PROJECT_ETL/source"
+  path: "source"
 
 transformations:
   - type: rename
@@ -37,5 +37,5 @@ dqm_checks:
 output:
   mode: file
   format: csv
-  path: "C:/Users/spras/PROJECT_ETL/target"
+  path: "target"
   filename: "customers_output.csv"
