@@ -4,8 +4,10 @@ from transformer import apply_transformations
 from dqm import run_dqm
 from loader import load_data
 
+
 def run_pipeline(config_path):
-    config = yaml.safe_load(open(config_path))
+    with open(config_path, "r", encoding="utf-8") as config_file:
+        config = yaml.safe_load(config_file)
 
     df = read_data(config)
     df = apply_transformations(df, config)
@@ -20,5 +22,6 @@ def run_pipeline(config_path):
     load_data(df, config)
     print("Pipeline completed successfully")
 
+
 if __name__ == "__main__":
-    run_pipeline("configs/customer_ingest.yaml")
+    run_pipeline("./customers_config.yaml")

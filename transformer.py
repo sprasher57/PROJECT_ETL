@@ -1,6 +1,6 @@
 from pyspark.sql.functions import expr
 
-def apply_transformation(df, config):
+def apply_transformations(df, config):
     for t in config.get("transformations",[]):
         if t["type"] == "rename":
             for old,new in t["columns"].items():

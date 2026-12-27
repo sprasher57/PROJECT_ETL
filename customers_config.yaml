@@ -1,0 +1,41 @@
+input:
+  format: csv
+  path: "C:/Users/spras/PROJECT_ETL/source"
+
+transformations:
+  - type: rename
+    columns:
+      customerID: id
+      FullName: name
+      Email: email
+      Phone: phone
+      City: city
+      Country: country
+      JoinDate: join_date
+      Status: status
+      TotalSpend: total_spend
+  - type: filter
+    condition: "id is not null"
+
+dqm_checks:
+  - type: not_null
+    columns:
+      - id
+      - name
+
+  - type: domain
+    column: status
+    allowed_values:
+      - Active
+      - Inactive
+
+  - type: datatype
+    columns:
+      id: string
+      status: string
+
+output:
+  mode: file
+  format: csv
+  path: "C:/Users/spras/PROJECT_ETL/target"
+  filename: "customers_output.csv"
